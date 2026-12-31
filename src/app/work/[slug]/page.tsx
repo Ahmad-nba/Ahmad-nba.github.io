@@ -19,7 +19,28 @@ export async function generateMetadata({ params }: Props) {
 
 function BlockView({ block }: { block: Block }) {
   // A section with nothing written yet stays out of the published site.
-  if (!block.body && !block.list && !isDev) return null;
+  const { body, list, bullets, steps, points, rows } = block;
+  if (!(body || list || bullets || steps || points || rows) && !isDev) return null;
+
+  if (steps)
+    return (
+      <section className="bg-record">
+        <div className="wrap section flex flex-col gap-9 md:gap-12">
+          <h2 className="h2 !text-[clamp(30px,3.2vw,46px)]">{block.heading}</h2>
+          <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex flex-col gap-2 border-t-2 border-heading pt-4">
+                <h3 className="font-display text-[24px] leading-tight font-semibold text-heading">
+                  {i + 1}. {s.title}
+                </h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    );
+
   return (
     <Split heading={block.heading}>
       {block.body?.map((t) => <p key={t}>{t}</p>)}
@@ -31,6 +52,35 @@ function BlockView({ block }: { block: Block }) {
             </li>
           ))}
         </ol>
+      )}
+      {bullets && (
+        <ul className="flex list-disc flex-col gap-3 pl-6 marker:text-heading">
+          {bullets.map((t) => (
+            <li key={t} className="pl-1.5">
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
+      {points && (
+        <dl className="flex flex-col gap-7">
+          {points.map((x) => (
+            <div key={x.title}>
+              <dt className="font-semibold">{x.title}</dt>
+              <dd className="mt-1">{x.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {rows && (
+        <dl className="border-t-2 border-heading text-[17px]">
+          {rows.map((x) => (
+            <div key={x.label} className="grid gap-x-8 border-b border-panel-line py-3.5 sm:grid-cols-[120px_1fr]">
+              <dt className="font-semibold">{x.label}</dt>
+              <dd>{x.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
       {block.draft && <Draft>{block.draft}</Draft>}
     </Split>

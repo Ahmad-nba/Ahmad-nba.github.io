@@ -6,7 +6,16 @@ import trophyWinner from "@/images/trophy-winner.webp";
 
 export type Status = "Building" | "Building the MVP" | "Exploring" | "Pilot" | "Deployed" | "Archived";
 
-export type Block = { heading: string; body?: string[]; list?: string[]; draft?: string };
+export type Block = {
+  heading: string;
+  body?: string[];
+  list?: string[]; // numbered, for real sequences
+  bullets?: string[];
+  steps?: { title: string; text: string }[]; // a full-width flow
+  points?: { title: string; text: string }[];
+  rows?: { label: string; value: string }[];
+  draft?: string;
+};
 
 export type Project = {
   slug: string;
@@ -28,10 +37,11 @@ export const projects: Project[] = [
     status: "Building",
     role: "Founder and technical lead",
     summary:
-      "Shop owners answer customers and collect orders by hand, one chat at a time. Zurisale is a WhatsApp agent that holds that conversation the way the owner would.",
+      "Shop owners answer customers and collect orders by hand, one chat at a time. Zurisale lets customers find products and order in WhatsApp, while sellers manage it all on the web.",
     headline: "I am building a WhatsApp agent that sells the way the shop owner would.",
     facts: [
       { label: "For", value: "Small businesses that sell on WhatsApp" },
+      { label: "Next", value: "A controlled pilot" },
       { label: "Before", value: "Known as Afrisale" },
     ],
     blocks: [
@@ -44,12 +54,72 @@ export const projects: Project[] = [
       },
       {
         heading: "What I have built so far",
-        draft: "Say what works today, and how a message travels from WhatsApp to the agent and back.",
+        body: ["The backend turns a WhatsApp conversation into a reviewed, confirmed and saved order."],
+        bullets: [
+          "Customers search the catalogue with words or a photo, and get product images back in the chat.",
+          "The assistant collects the items and a delivery location, then sends a summary to approve.",
+          "Sellers open a web dashboard from a temporary link, with no password to remember.",
+          "Customers get a message when the seller marks their order complete.",
+          "A conversation can be passed to a person when it needs one.",
+        ],
+      },
+      {
+        heading: "How a message becomes an order",
+        steps: [
+          { title: "Arrive", text: "A customer writes on WhatsApp. Twilio delivers the message to the backend." },
+          { title: "Check", text: "The backend confirms that it really came from Twilio, then saves it with any photo." },
+          { title: "Understand", text: "The AI assistant reads the message and uses catalogue and order tools." },
+          { title: "Guard", text: "Its reply is checked before sending, including prices and any claim that an order was placed." },
+          { title: "Confirm", text: "The customer replies YES or NO to a summary. Ordinary code, not the AI, acts on that answer." },
+        ],
+      },
+      {
+        heading: "Decisions I would defend",
+        points: [
+          {
+            title: "The AI cannot place an order.",
+            text: "It can only prepare a draft. The customer's YES makes ordinary code check price and stock again before saving anything.",
+          },
+          {
+            title: "One yes makes one order.",
+            text: "The database allows a single order for each draft, so a repeated message does not create a second one.",
+          },
+          {
+            title: "Two buyers should not both get the last item.",
+            text: "Checking the stock and reducing it happen in one database step.",
+          },
+          {
+            title: "Providers can be swapped.",
+            text: "The language model, storage and search services sit behind common interfaces. That made it practical to change all three in July.",
+          },
+        ],
+      },
+      {
+        heading: "How it progressed in 2026",
+        rows: [
+          { label: "March", value: "First commit, on the 31st" },
+          { label: "April", value: "First working WhatsApp flow, then a rebuild around an AI agent with tools, guardrails and memory" },
+          { label: "May", value: "Web access for sellers" },
+          { label: "July", value: "Reliability and monitoring, new providers and order completion" },
+          { label: "December", value: "Pilot preparation: security, password-free seller access and stricter order handling" },
+        ],
+      },
+      {
+        heading: "What it runs on",
+        rows: [
+          { label: "Backend", value: "Python and FastAPI" },
+          { label: "Database", value: "PostgreSQL on Neon" },
+          { label: "Messaging", value: "Twilio for WhatsApp" },
+          { label: "AI", value: "Language models through OpenRouter, Voyage AI for image and text search" },
+          { label: "Media", value: "Cloudflare R2" },
+          { label: "Web app", value: "Next.js, React and Tailwind CSS" },
+        ],
       },
       {
         heading: "What is not proven yet",
         body: [
-          "Zurisale has not been piloted, so I make no claims about sales, time saved or customer satisfaction.",
+          "Zurisale is being prepared for a controlled pilot. It has not been piloted, so I make no claims about customers, sales or time saved.",
+          "On 31 December 2026 the backend tests gave 460 passes, 2 failures and 14 skipped. Both failures come from tests that need updating for a newer FastAPI version. These tests do not use live services, so real WhatsApp delivery still has to be proven.",
           "The pilot has to answer one thing first: do customers get a useful reply, and does the owner trust what the agent said in her name?",
         ],
       },
@@ -128,7 +198,7 @@ export const projects: Project[] = [
       },
       {
         heading: "What the MVP does",
-        list: [
+        bullets: [
           "It orders patients by malaria risk, so the most urgent cases appear first.",
           "It gives the health centre a dashboard with the reasons behind each priority.",
           "It includes a USSD simulator, to explore access from basic phones.",
