@@ -10,7 +10,7 @@ export function MainNav() {
   return (
     <nav
       aria-label="Main"
-      className="grid grid-cols-[auto_auto_auto_auto] items-center justify-between gap-x-3 text-[16px] font-medium sm:flex sm:flex-wrap sm:justify-start sm:gap-x-8"
+      className="grid grid-cols-[auto_auto_auto_auto] items-center justify-between gap-x-3 text-[16px] font-medium sm:flex sm:flex-wrap sm:justify-start sm:gap-x-5 xl:gap-x-8"
     >
       {mainNav.map(({ href, label }) => {
         const here = path === href || path.startsWith(`${href}/`);
